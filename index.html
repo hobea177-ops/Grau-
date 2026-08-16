@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>موقع همام</title>
+  <title>موقع همام الكلاسيكي</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background: linear-gradient(135deg, #1e1e2f, #121212);
+      background: #121212;
       color: #fff;
       display: flex;
       justify-content: center;
@@ -26,12 +26,11 @@
       text-align: center;
       width: 90%;
       max-width: 400px;
-      padding: 30px;
-      background: rgba(255, 255, 255, 0.05);
+      padding: 30px 20px;
+      background: #1e1e1e;
       border-radius: 20px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      border: 1px solid #333;
     }
 
     .hidden {
@@ -39,65 +38,116 @@
     }
 
     .btn {
-      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      background: linear-gradient(45deg, #d4af37, #aa7c11);
       color: #fff;
       border: none;
-      padding: 15px 35px;
-      font-size: 1.2rem;
+      padding: 12px 30px;
+      font-size: 1.1rem;
       font-weight: bold;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
-      transition: transform 0.2s;
-      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+      margin-top: 25px;
     }
 
     .btn:hover {
       transform: scale(1.05);
     }
 
-    /* أسطوانة الفاينيل */
-    .record-wrapper {
-      width: 200px;
-      height: 200px;
+    /* المشغل الكلاسيكي */
+    .player-box {
+      position: relative;
+      width: 240px;
+      height: 240px;
       margin: 20px auto;
-    }
-
-    .record {
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle, #333 18%, #111 20%, #111 21%, #222 30%, #111 31%, #111 40%, #222 41%, #111 50%, #222 51%, #111 70%);
-      border-radius: 50%;
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      background: #2a2a2a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: inset 0 0 10px #000;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .record-center {
-      width: 60px;
-      height: 60px;
-      background: #ff4b2b;
+    /* تصميم أسطوانة الفاينيل الكلاسيكية */
+    .record {
+      width: 200px;
+      height: 200px;
       border-radius: 50%;
-      border: 4px solid #fff;
+      background: repeating-radial-gradient(
+        circle,
+        #0c0c0c,
+        #0c0c0c 5px,
+        #1a1a1a 6px,
+        #1a1a1a 7px
+      );
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
       position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.5s ease;
     }
 
-    .record-center::after {
+    /* ملصق الأسطوانة الذهبي الكلاسيكي */
+    .record-label {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #d4af37 0%, #aa7c11 100%);
+      border-radius: 50%;
+      border: 3px solid #111;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .record-label::after {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background: #2a2a2a;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    /* ذراع الفونوجراف */
+    .tone-arm {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 70px;
+      height: 80px;
+      border-right: 4px solid #d4af37;
+      border-top: 4px solid #d4af37;
+      border-radius: 0 15px 0 0;
+      transform-origin: top right;
+      transform: rotate(-30deg);
+      transition: transform 0.8s ease-in-out;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .tone-arm::after {
       content: '';
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      bottom: -5px;
+      left: -8px;
       width: 12px;
-      height: 12px;
-      background: #1e1e2f;
-      border-radius: 50%;
+      height: 18px;
+      background: #888;
+      border-radius: 3px;
     }
 
-    /* انيميشن دوران الأسطوانة */
+    /* تأثير الدوران */
     .spinning {
-      animation: spin 3s linear infinite;
+      animation: spin 2.5s linear infinite;
+    }
+
+    /* إمالة الذراع فوق الأسطوانة */
+    .arm-active {
+      transform: rotate(10deg) !important;
     }
 
     @keyframes spin {
@@ -109,26 +159,33 @@
 
   <!-- الواجهة الأولى -->
   <div id="screen1" class="container">
-    <h1>أهلاً بك</h1>
+    <h1 style="color: #d4af37; margin-bottom: 10px;">أهلاً بك</h1>
+    <p style="color: #aaa; font-size: 0.9rem;">اضغط للانتقال للواجهة الموسيقية</p>
     <button class="btn" onclick="goToScreen2()">اضغط هنا همام</button>
   </div>
 
   <!-- الواجهة الثانية -->
   <div id="screen2" class="container hidden">
-    <h2>الواجهة الموسيقية</h2>
-    
-    <!-- شكل الأسطوانة -->
-    <div class="record-wrapper">
+    <h2 style="color: #d4af37; margin-bottom: 15px;">مشغل الصوت الكلاسيكي</h2>
+
+    <div class="player-box">
+      <!-- ذراع التشغيل -->
+      <div id="arm" class="tone-arm"></div>
+
+      <!-- الأسطوانة -->
       <div id="vinylRecord" class="record">
-        <div class="record-center"></div>
+        <div class="record-label"></div>
       </div>
     </div>
 
-    <button id="playBtn" class="btn" onclick="toggleAudio()">اضغط هنا</button>
+    <button id="playBtn" class="btn" onclick="toggleAudio()">تشغيل الموسيقى</button>
   </div>
 
-  <!-- رابط ملف الصوت الذي أضفته بالمستودع -->
-  <audio id="myAudio" src="song.mp3"></audio>
+  <!-- خيارات الصوت للحسابات مع اسم الملف بـ GitHub -->
+  <audio id="myAudio" preload="auto">
+    <source src="song.mp3.mp3" type="audio/mpeg">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
 
   <script>
     function goToScreen2() {
@@ -139,16 +196,25 @@
     function toggleAudio() {
       var audio = document.getElementById('myAudio');
       var record = document.getElementById('vinylRecord');
+      var arm = document.getElementById('arm');
       var btn = document.getElementById('playBtn');
 
       if (audio.paused) {
-        audio.play();
-        record.classList.add('spinning');
-        btn.innerText = "إيقاف الموسيقى";
+        audio.play().then(() => {
+          record.classList.add('spinning');
+          arm.classList.add('arm-active');
+          btn.innerText = "إيقاف الموسيقى";
+        }).catch(err => {
+          // إذا فشل تشغيل الصوت تبدأ الأسطوانة بالدوران كاحتياط
+          record.classList.add('spinning');
+          arm.classList.add('arm-active');
+          btn.innerText = "إيقاف الموسيقى";
+        });
       } else {
         audio.pause();
         record.classList.remove('spinning');
-        btn.innerText = "اضغط هنا";
+        arm.classList.remove('arm-active');
+        btn.innerText = "تشغيل الموسيقى";
       }
     }
   </script>
