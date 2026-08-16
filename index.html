@@ -49,6 +49,7 @@
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
       transition: all 0.3s ease;
       margin-top: 25px;
+      outline: none;
     }
 
     .btn:hover {
@@ -72,8 +73,8 @@
 
     /* تصميم أسطوانة الفاينيل الكلاسيكية */
     .record {
-      width: 200px;
-      height: 200px;
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle,
@@ -87,13 +88,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      transition: transform 0.5s ease;
     }
 
-    /* ملصق الأسطوانة الذهبي الكلاسيكي */
+    /* ملصق الأسطوانة الذهبي */
     .record-label {
-      width: 70px;
-      height: 70px;
+      width: 65px;
+      height: 65px;
       background: radial-gradient(circle, #d4af37 0%, #aa7c11 100%);
       border-radius: 50%;
       border: 3px solid #111;
@@ -105,8 +105,8 @@
 
     .record-label::after {
       content: '';
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       background: #2a2a2a;
       border-radius: 50%;
       border: 2px solid #fff;
@@ -117,8 +117,8 @@
       position: absolute;
       top: 15px;
       right: 15px;
-      width: 70px;
-      height: 80px;
+      width: 65px;
+      height: 75px;
       border-right: 4px solid #d4af37;
       border-top: 4px solid #d4af37;
       border-radius: 0 15px 0 0;
@@ -140,9 +140,9 @@
       border-radius: 3px;
     }
 
-    /* تأثير الدوران */
+    /* أنيميشن الدوران */
     .spinning {
-      animation: spin 2.5s linear infinite;
+      animation: spinRecord 2.5s linear infinite !important;
     }
 
     /* إمالة الذراع فوق الأسطوانة */
@@ -150,8 +150,9 @@
       transform: rotate(10deg) !important;
     }
 
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
+    @keyframes spinRecord {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -181,8 +182,8 @@
     <button id="playBtn" class="btn" onclick="toggleAudio()">تشغيل الموسيقى</button>
   </div>
 
-  <!-- خيارات الصوت للحسابات مع اسم الملف بـ GitHub -->
-  <audio id="myAudio" preload="auto">
+  <!-- ملفات الصوت للربط في GitHub -->
+  <audio id="myAudio" preload="auto" playsinline>
     <source src="song.mp3.mp3" type="audio/mpeg">
     <source src="song.mp3" type="audio/mpeg">
   </audio>
@@ -200,15 +201,14 @@
       var btn = document.getElementById('playBtn');
 
       if (audio.paused) {
-        audio.play().then(() => {
-          record.classList.add('spinning');
-          arm.classList.add('arm-active');
-          btn.innerText = "إيقاف الموسيقى";
-        }).catch(err => {
-          // إذا فشل تشغيل الصوت تبدأ الأسطوانة بالدوران كاحتياط
-          record.classList.add('spinning');
-          arm.classList.add('arm-active');
-          btn.innerText = "إيقاف الموسيقى";
+        // تشغيل الدوران والذراع فوراً
+        record.classList.add('spinning');
+        arm.classList.add('arm-active');
+        btn.innerText = "إيقاف الموسيقى";
+
+        // محاولة تشغيل الصوت
+        audio.play().catch(function(error) {
+          console.log("تنبيه تشغيل الصوت: ", error);
         });
       } else {
         audio.pause();
