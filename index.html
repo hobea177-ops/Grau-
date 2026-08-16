@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقع همام</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #121212);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: #fff;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+      transition: transform 0.2s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* أسطوانة الفاينيل */
+    .record-wrapper {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+    }
+
+    .record {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #333 18%, #111 20%, #111 21%, #222 30%, #111 31%, #111 40%, #222 41%, #111 50%, #222 51%, #111 70%);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .record-center {
+      width: 60px;
+      height: 60px;
+      background: #ff4b2b;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      position: relative;
+    }
+
+    .record-center::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: #1e1e2f;
+      border-radius: 50%;
+    }
+
+    /* انيميشن دوران الأسطوانة */
+    .spinning {
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الواجهة الأولى -->
+  <div id="screen1" class="container">
+    <h1>أهلاً بك</h1>
+    <button class="btn" onclick="goToScreen2()">اضغط هنا همام</button>
+  </div>
+
+  <!-- الواجهة الثانية -->
+  <div id="screen2" class="container hidden">
+    <h2>الواجهة الموسيقية</h2>
+    
+    <!-- شكل الأسطوانة -->
+    <div class="record-wrapper">
+      <div id="vinylRecord" class="record">
+        <div class="record-center"></div>
+      </div>
+    </div>
+
+    <button id="playBtn" class="btn" onclick="toggleAudio()">اضغط هنا</button>
+  </div>
+
+  <!-- رابط ملف الصوت الذي أضفته بالمستودع -->
+  <audio id="myAudio" src="song.mp3"></audio>
+
+  <script>
+    function goToScreen2() {
+      document.getElementById('screen1').classList.add('hidden');
+      document.getElementById('screen2').classList.remove('hidden');
+    }
+
+    function toggleAudio() {
+      var audio = document.getElementById('myAudio');
+      var record = document.getElementById('vinylRecord');
+      var btn = document.getElementById('playBtn');
+
+      if (audio.paused) {
+        audio.play();
+        record.classList.add('spinning');
+        btn.innerText = "إيقاف الموسيقى";
+      } else {
+        audio.pause();
+        record.classList.remove('spinning');
+        btn.innerText = "اضغط هنا";
+      }
+    }
+  </script>
+
+</body>
+</html>
